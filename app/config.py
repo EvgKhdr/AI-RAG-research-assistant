@@ -1,4 +1,4 @@
-"""Providers, model registry and RAG settings. Both providers expose OpenAI-compatible endpoints."""
+"""Providers, model registry and RAG settings. Providers expose OpenAI-compatible endpoints."""
 import os
 
 from dotenv import load_dotenv
@@ -6,31 +6,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 PROVIDERS = {
-    "Gemini": {
-        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "key_env": "GEMINI_API_KEY",
-        "key_url": "https://aistudio.google.com/apikey",
-    },
-    "Groq": {
-        "base_url": "https://api.groq.com/openai/v1",
-        "key_env": "GROQ_API_KEY",
-        "key_url": "https://console.groq.com/keys",
+    "OpenRouter": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "key_env": "API_KEY_OPENROUTER",
+        "key_url": "https://openrouter.ai/keys",
     },
 }
 
-# Ids are provider-side model names. "extra" is merged into the request body.
-# "context_chars" = max characters of document excerpts sent per question (~4 chars per token;
-# Groq free tiers have tight per-minute token limits).
+# Ids are provider-side model names. Optional "extra" is merged into the request body.
+# "context_chars" = max characters of document excerpts sent per question (~4 chars per token).
 MODELS = [
-    {"provider": "Gemini", "id": "gemini-3.6-flash", "label": "Gemini 3.6 Flash", "context_chars": 40000},
-    {"provider": "Groq", "id": "openai/gpt-oss-20b", "label": "GPT-OSS 20B", "context_chars": 12000},
-    {
-        "provider": "Groq",
-        "id": "qwen/qwen3.8-27b",
-        "label": "Qwen3.8 27B",
-        "context_chars": 12000,
-        "extra": {"reasoning_format": "hidden"},  # keep <think> blocks out of answers
-    },
+    {"provider": "OpenRouter", "id": "qwen/qwen3.7-flash", "label": "Qwen3.7 Flash", "context_chars": 40000},
 ]
 
 
